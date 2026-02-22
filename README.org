@@ -1,0 +1,132 @@
+* FontEase
+
+[[file:README_en.org][English Version]]
+
+FontEase 是一个为 Emacs 提供全面字体配置的包，旨在解决中英文字体设置、Emoji 字体对齐等问题。
+
+** 背景
+
+*** 在 Emacs 中设置中英文字体的难点
+
+在 Emacs 中优雅地设置中英文字体是一个复杂的问题，主要面临以下挑战：
+
+1. *字体大小不一致* ：中英文字体的设计规范不同，相同字号的中文和英文字符在视觉上大小差异明显。
+2. *字符集覆盖问题* ：需要为不同的字符集（如汉字、符号、Emoji 等）配置合适的字体。
+3. *对齐问题* ：中英文混排时，字符的对齐和行高需要精细调整。
+4. *灵活性不足* ：标准的字体配置方式很难灵活组合不同风格的中英文字体。
+
+*** Hybrid 字体的局限性
+
+虽然使用 hybrid 字体（混合字体）可以较好地解决中英文对齐问题，但仍存在以下不足：
+
+- *字体选择受限* ：Hybrid 字体通常是预设的，无法自由组合用户喜欢的中英文字体。
+- *风格单一* ：难以实现个性化的字体搭配，比如「等宽英文 + 楷体中文」。
+- *更新依赖* ：需要等待 hybrid 字制作者的更新才能获得新的字体组合。
+- *维护成本高* ：用户需要手动维护复杂的字体列表。
+
+FontEase 通过模块化的配置方式，解决了上述问题，让用户可以自由组合中英文字体，同时保持良好的对齐效果。
+
+** 常用英文字体推荐
+
+以下列出常用于 Emacs 的英文字体，按照中文字体的缩放比例分为两类：
+
+*** 中文字体缩放比例为 0.5 的英文字体
+
+这些英文字体相对较小，适合搭配较大的中文字体使用：
+
+- Iosevka Fixed
+- Iosevka Term
+- Iosevka Term NFM
+- Iosevka Term SS05
+- IosevkaTermSlab NFM
+- Iosevka Fixed Curly Slab
+- Inconsolata Nerd Font Mono
+
+*** 中文字体缩放比例为 0.6 的英文字体
+
+这些英文字体相对较大，适合搭配标准大小的中文字体使用：
+
+- Cascadia Mono
+- Cascadia Code
+- Fira Code
+- Fira Code Retina
+- FiraCode Nerd Font Mono
+- Source Code Pro
+- JetBrains Mono
+
+** Emoji 字体对齐问题
+
+Emoji 字体通常不是等宽字体，这会导致以下问题：
+
+1. *宽度不一致* ：不同 Emoji 的宽度差异较大，影响代码对齐。
+2. *行高问题* ：Emoji 的高度可能与普通文本不一致。
+3. *间距异常* ：Emoji 周围的间距可能与预期不符。
+
+FontEase 通过以下方式解决 Emoji 字体对齐问题：
+
+- 为 Emoji 字符集单独配置字体
+- 提供字体缩放比例调整功能
+- 支持多个 Emoji 字体作为后备选项
+
+** 安装与配置
+
+*** 安装
+
+#+begin_src elisp
+(use-package fontease
+    :straight (:host github :repo "HeliaLuo/FontEase")
+    :demand t
+    :custom
+    (font-ease-default-font (font-spec :family "IosevkaTermSlab NFM"))
+    (font-ease-use-default-keybindings t)
+    (font-ease-default-size 20)
+    (font-ease-default-scale 1.0)
+    (font-ease-font-step 5)
+    (font-ease-enable-variable-font t)
+    (font-ease-variable-font (font-spec :family "Iosevka Etoile") )
+    (font-ease-charsets-default-font '(
+                                       ((han) . "LXGW WenKai Mono GB")
+                                       ((emoji)                      . "IosevkaTermSlab NFM")
+                                       ((symbol)                     . "IosevkaTermSlab NFM")
+                                       ))
+    (font-ease-charsets-fallback-fonts '(
+                                         ((
+                                         han
+                                         chinese-gbk
+                                         cjk-misc
+                                         kana
+                                         big5
+                                         big5-hkscs
+                                         chinese-big5-1
+                                         chinese-big5-2
+                                         bopomofo) . (
+                                                      "Jigmo"
+                                                      "Jigmo2"
+                                                      "Jigmo3"))
+                                         ((unicode symbol emoji gb18030) .  (
+                                                                             "Segoe UI Emoji"
+                                                                             "Segoe UI Symbol"
+                                                                             "Noto Color Emoji"
+                                                                             "Apple Color Emoji"
+                                                                             "Unifont"
+                                                                             "SAPGUI-Icons"
+                                                                             "SAPDings"
+                                                                             "SAPIcons"
+                                                                             "Symbola"))))
+    (my-font-ease-face-font-rescale-alist '(;;("霞鹜文楷 GB Light" . 1.2)
+                                            )))
+#+end_src
+
+** 兼容性
+
+- Emacs 29+
+- 支持 GNU/Linux、macOS、Windows
+- 支持 GUI Emacs 和终端 Emacs（有限支持）
+
+** 许可证
+
+GPLv3
+
+** 贡献
+
+欢迎提交 Issue 和 Pull Request！

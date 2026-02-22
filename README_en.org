@@ -1,0 +1,132 @@
+* FontEase
+
+[[file:README.org][���İ汾]]
+
+FontEase is a comprehensive font configuration package for Emacs, designed to address issues such as Chinese/English font settings and Emoji font alignment.
+
+** Background
+
+*** Difficulties in setting Chinese and English fonts in Emacs
+
+Elegantly setting Chinese and English fonts in Emacs is a complex problem, mainly facing the following challenges:
+
+1. *Inconsistent font sizes*: Chinese and English fonts have different design standards, and Chinese and English characters of the same font size show significant visual differences.
+2. *Character set coverage issues*: Different character sets (such as Chinese characters, symbols, Emoji, etc.) need to be configured with appropriate fonts.
+3. *Alignment problems*: When Chinese and English are mixed, the alignment and line height of characters need to be fine-tuned.
+4. *Insufficient flexibility*: Standard font configuration methods are difficult to flexibly combine different styles of Chinese and English fonts.
+
+*** Limitations of Hybrid fonts
+
+Although using hybrid fonts can better solve the problem of Chinese-English alignment, there are still the following shortcomings:
+
+- *Limited font selection*: Hybrid fonts are usually preset and cannot freely combine user-favorite Chinese and English fonts.
+- *Single style*: It is difficult to achieve personalized font combinations, such as "monospaced English + Kai Chinese".
+- *Update dependency*: You need to wait for hybrid font creators to update to obtain new font combinations.
+- *High maintenance cost*: Users need to manually maintain complex font lists.
+
+FontEase solves the above problems through a modular configuration method, allowing users to freely combine Chinese and English fonts while maintaining good alignment effects.
+
+** Recommended English Fonts
+
+The following lists common English fonts for Emacs, divided into two categories according to the scaling ratio of Chinese fonts:
+
+*** English fonts with Chinese font scaling ratio of 0.5
+
+These English fonts are relatively small and are suitable for use with larger Chinese fonts:
+
+- Iosevka Fixed
+- Iosevka Term
+- Iosevka Term NFM
+- Iosevka Term SS05
+- IosevkaTermSlab NFM
+- Iosevka Fixed Curly Slab
+- Inconsolata Nerd Font Mono
+
+*** English fonts with Chinese font scaling ratio of 0.6
+
+These English fonts are relatively large and are suitable for use with standard-sized Chinese fonts:
+
+- Cascadia Mono
+- Cascadia Code
+- Fira Code
+- Fira Code Retina
+- FiraCode Nerd Font Mono
+- Source Code Pro
+- JetBrains Mono
+
+** Emoji Font Alignment Issues
+
+Emoji fonts are usually not monospaced fonts, which leads to the following problems:
+
+1. *Inconsistent width*: Different Emojis have significantly different widths, affecting code alignment.
+2. *Line height issues*: The height of Emoji may be inconsistent with ordinary text.
+3. *Abnormal spacing*: The spacing around Emoji may be different from expected.
+
+FontEase solves the Emoji font alignment problem in the following ways:
+
+- Configure fonts separately for Emoji character sets
+- Provide font scaling ratio adjustment function
+- Support multiple Emoji fonts as fallback options
+
+** Installation and Configuration
+
+*** Installation
+
+#+begin_src elisp
+(use-package fontease
+    :straight (:host github :repo "HeliaLuo/FontEase")
+    :demand t
+    :custom
+    (font-ease-default-font (font-spec :family "IosevkaTermSlab NFM"))
+    (font-ease-use-default-keybindings t)
+    (font-ease-default-size 20)
+    (font-ease-default-scale 1.0)
+    (font-ease-font-step 5)
+    (font-ease-enable-variable-font t)
+    (font-ease-variable-font (font-spec :family "Iosevka Etoile") )
+    (font-ease-charsets-default-font '(
+                                       ((han) . "LXGW WenKai Mono GB")
+                                       ((emoji)                      . "IosevkaTermSlab NFM")
+                                       ((symbol)                     . "IosevkaTermSlab NFM")
+                                       ))
+    (font-ease-charsets-fallback-fonts '(
+                                          ((
+                                          han
+                                          chinese-gbk
+                                          cjk-misc
+                                          kana
+                                          big5
+                                          big5-hkscs
+                                          chinese-big5-1
+                                          chinese-big5-2
+                                          bopomofo) . (
+                                                      "Jigmo"
+                                                      "Jigmo2"
+                                                      "Jigmo3"))
+                                          ((unicode symbol emoji gb18030) .  (
+                                                                          "Segoe UI Emoji"
+                                                                          "Segoe UI Symbol"
+                                                                          "Noto Color Emoji"
+                                                                          "Apple Color Emoji"
+                                                                          "Unifont"
+                                                                          "SAPGUI-Icons"
+                                                                          "SAPDings"
+                                                                          "SAPIcons"
+                                                                          "Symbola"))))
+    (my-font-ease-face-font-rescale-alist '(;;("霞鹜文楷 GB Light" . 1.2)
+                                            )))
+#+end_src
+
+** Compatibility
+
+- Emacs 29+
+- Supports GNU/Linux, macOS, Windows
+- Supports GUI Emacs and terminal Emacs (limited support)
+
+** License
+
+GPLv3
+
+** Contributing
+
+Issues and Pull Requests are welcome!
